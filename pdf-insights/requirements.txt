@@ -1,0 +1,28 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.8.2
+python-multipart==0.0.9
+langgraph==0.2.39
+langchain==0.2.14
+langchain-openai==0.1.22
+tiktoken==0.7.0
+
+# PDF parsing
+pdfplumber==0.11.3
+PyMuPDF==1.24.9
+
+# Data processing
+pandas==2.2.2
+numpy==1.26.4
+scipy==1.13.1
+
+# Optional table extractor (auto-detected at runtime)
+camelot-py[cv]==0.11.0
+
+# Observability
+structlog==24.1.0
+
+# Validation & rate limiting (optional)
+slowapi==0.1.9
+
+

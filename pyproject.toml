@@ -1,0 +1,42 @@
+# pyproject.toml
+[project]
+name = "pdf-insights"
+version = "1.0.0"
+description = "FastAPI + LangGraph service to summarize PDFs and produce executive insights"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Aniketh Gaonkar" }]
+
+dependencies = [
+  "fastapi[standard]",
+  "pydantic",
+  "pydantic-settings", # <- needed by app/config.py
+  "python-multipart",
+  "langgraph",
+  "langchain",
+  "langchain-google-genai",
+  "tiktoken",
+  "pdfplumber",
+  "pymupdf",
+  "pandas",
+  "numpy",
+  "scipy",
+  "structlog",
+  "slowapi",
+]
+
+[project.optional-dependencies]
+# Install with: uv sync --extra camelot
+camelot = ["camelot-py[cv]>=0.11,<0.12"]
+ocr = ["pytesseract>=0.3.10,<0.4", "Pillow>=10,<12"]
+
+[project.scripts]
+pdf-insights-api = "app.main:app"  # Enables: `uv run uvicorn pdf-insights-api`
+
+[tool.uv]
+# Lockfile settings etc. (uv will create uv.lock automatically)
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
